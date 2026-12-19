@@ -1,5 +1,5 @@
-const CACHE='bajaa-calculator-v6';
-const FILES=['./','./index.html','./style.css?v=6','./app.js?v=6','./manifest.webmanifest?v=2','./icon-192.png','./icon-512.png'];
+const CACHE='bajaa-calculator-v7';
+const FILES=['./','./index.html','./style.css?v=7','./app.js?v=7','./manifest.webmanifest?v=2','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&k.startsWith('bajaa-calculator-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

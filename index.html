@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#142b25">
-  <meta name="description" content="حاسبة للتحويل من الدولار والليرة القديمة إلى الليرة السورية الجديدة.">
+  <meta name="description" content="حاسبة تحويل بين الدولار والليرة السورية القديمة والجديدة.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="حاسبة العملات">
   <link rel="manifest" href="./manifest.webmanifest?v=2">
   <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
   <title>حاسبة العملات</title>
 </head>
 <body>
@@ -25,10 +25,11 @@
   <section class="calculator" id="calculatorPanel" aria-label="حاسبة تحويل العملات">
     <div class="controls">
       <div class="tabs" role="group" aria-label="نوع المبلغ">
-        <button class="tab active" type="button" data-mode="usd" aria-pressed="true">من الدولار</button>
-        <button class="tab" type="button" data-mode="old" aria-pressed="false">من الليرة القديمة</button>
+        <button class="tab active" type="button" data-mode="usd" aria-pressed="true">الدولار</button>
+        <button class="tab" type="button" data-mode="old" aria-pressed="false">ليرة قديمة</button>
+        <button class="tab" type="button" data-mode="new" aria-pressed="false">ليرة جديدة</button>
       </div>
-      <div id="rateSection" class="rate-field">
+      <div id="rateSection">
         <div class="field-top">
           <label for="rate">سعر صرف الدولار الواحد</label>
           <button type="button" id="rateUnit" class="unit-button" aria-label="تغيير وحدة سعر الصرف">بالليرة القديمة <span aria-hidden="true">⇄</span></button>
@@ -40,7 +41,7 @@
         </div>
         <div class="help" id="rateHelp">يُحفظ آخر سعر صرف أدخلته على هذا الجهاز.</div>
       </div>
-      <div class="amount-field">
+      <div>
         <label for="amount" id="amountLabel">المبلغ بالدولار</label>
         <div class="input-wrap">
           <input id="amount" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="0" dir="ltr">
@@ -55,11 +56,15 @@
       <p class="error" id="error" role="status" hidden></p>
     </div>
     <div class="results" aria-live="polite" aria-atomic="true">
-      <div class="result result-new">
+      <div class="result result-usd" id="usdCard" hidden>
+        <div class="result-label">المبلغ بالدولار</div>
+        <div class="result-amount" dir="ltr"><span id="usdResult">—</span><span class="currency">USD</span></div>
+      </div>
+      <div class="result result-new" id="newCard">
         <div class="result-label">المبلغ بالليرة السورية الجديدة</div>
         <div class="result-amount" dir="ltr"><span id="newResult">—</span><span class="currency">ل.س</span></div>
       </div>
-      <div class="result result-old">
+      <div class="result result-old" id="oldCard">
         <div class="result-label">المبلغ بالليرة السورية القديمة</div>
         <div class="result-amount" dir="ltr"><span id="oldResult">—</span><span class="currency">ل.س</span></div>
       </div>
@@ -75,6 +80,6 @@
   </section>
   <footer><strong dir="ltr">Powered by Mudar Bajaa</strong></footer>
 </main>
-<script src="./app.js?v=6"></script>
+<script src="./app.js?v=7"></script>
 </body>
 </html>
