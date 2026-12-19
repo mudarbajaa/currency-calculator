@@ -75,24 +75,36 @@ footer strong{font-size:.84rem;font-weight:650;color:#455f52}
 .mobile-entry .input-wrap{cursor:pointer}
 .mobile-entry .input-wrap input{display:none}
 .mobile-entry .mobile-value{display:block}
-.keypad-panel{width:min(100%,480px);margin:auto;padding:13px;background:var(--white);border:1px solid var(--border);border-radius:16px;display:grid;gap:10px;box-shadow:0 6px 24px #142b2508}
-.keypad-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.keypad-head h2{margin:0;font-size:1rem;font-weight:650;outline:none}
-.key-done{min-height:42px;padding:8px 20px;background:var(--green);border:0;border-radius:10px;color:white;font-weight:700}
-.key-done:active{background:#173b30}
-.keypad-entry{display:flex;align-items:center;gap:8px;background:#f9fbfa;border:1px solid #b7c9c0;border-radius:12px;min-height:57px;padding:10px;direction:ltr}
-#keypadValue{flex:1;font-size:1.75rem;line-height:1.15;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
-#keypadUnit{font-size:.83rem;color:var(--muted);white-space:nowrap;direction:rtl}
-.key-clear{background:#e5eae7;border:0;border-radius:8px;min-height:36px;padding:4px 10px;color:var(--ink);font-size:.88rem;font-weight:600}
-.keypad-results{display:grid;gap:6px}
-.key-preview{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 12px;border-radius:9px;background:#142b25;color:#e2eae5;min-height:42px;flex-wrap:wrap}
-.key-preview-old{background:#29473d}
-.key-preview span{font-size:.86rem;font-weight:600}
-.key-preview strong{color:var(--accent);font-size:1.22rem;font-weight:750;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
-.key-preview-old strong{color:white}
+.keypad-panel{width:100%;padding:9px;background:var(--white);border:1px solid var(--border);border-radius:15px;min-width:0;}
 .keypad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.keypad-grid button{min-height:48px;background:#eef2f0;color:var(--ink);border:1px solid #dce3df;border-radius:10px;font-variant-numeric:tabular-nums;font-size:1.45rem;font-weight:650;touch-action:manipulation}
+.keypad-grid button{min-height:45px;background:#eef2f0;color:var(--ink);border:1px solid #dce3df;border-radius:9px;font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:650;touch-action:manipulation}
 .keypad-grid button:active{background:#d5e3dc;transform:scale(.98)}
 .keypad-grid button[data-key="back"]{color:var(--green)}
-@media(max-width:679px){.keypad-panel{padding:11px;gap:8px}.keypad-grid button{min-height:46px}.mobile-value{padding:10px 0}}
-@media(max-width:360px){.keypad-panel{padding:9px;gap:7px}.keypad-entry{min-height:50px}.keypad-grid button{min-height:43px}.key-preview{min-height:40px}}
+.mobile-entry .page{width:min(calc(100% - 20px),480px);padding-top:max(10px,env(safe-area-inset-top));}
+.mobile-entry .header{margin-bottom:9px;gap:8px}
+.mobile-entry .brand-icon{width:34px;height:34px;border-radius:10px}
+.mobile-entry .brand-icon svg{width:24px;height:24px}
+.mobile-entry h1{font-size:1.18rem}
+.mobile-entry .calculator{grid-template-columns:minmax(0,1fr);gap:8px}
+.mobile-entry .controls{padding:10px;gap:8px;border-radius:14px}
+.mobile-entry .tabs{padding:3px}
+.mobile-entry .tab{min-height:36px;font-size:.9rem}
+.mobile-entry .field-top{gap:3px}
+.mobile-entry label{margin-bottom:3px;font-size:.87rem}
+.mobile-entry .unit-button{font-size:.8rem;padding-bottom:3px}
+.mobile-entry .input-wrap{min-height:43px;padding-inline:10px}
+.mobile-entry .input-wrap.active-entry{background:#fff;border-color:#417760;box-shadow:0 0 0 2px #42776130}
+.mobile-entry .mobile-value{min-height:43px;padding:7px 0;font-size:1.2rem}
+.mobile-entry .mobile-value.placeholder{font-size:.94rem}
+.mobile-entry .help{display:none}
+.mobile-entry .actions button{min-height:39px;font-size:.88rem}
+.mobile-entry .results{gap:7px;grid-template-rows:repeat(2,minmax(0,1fr))}
+.mobile-entry .result{min-height:69px;padding:8px 13px;gap:3px;border-radius:13px}
+.mobile-entry .result-label{font-size:.82rem}
+.mobile-entry .result-amount{font-size:clamp(1.85rem,7.5vw,2.7rem)}
+.mobile-entry footer{margin-top:8px}
+@media(max-width:360px){
+  .mobile-entry .page{width:calc(100% - 14px)}
+  .mobile-entry .controls{padding:8px}
+  .mobile-entry .keypad-grid button{min-height:44px}
+}

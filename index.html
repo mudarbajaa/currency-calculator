@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest?v=2">
   <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=6">
   <title>حاسبة العملات</title>
 </head>
 <body>
@@ -28,7 +28,7 @@
         <button class="tab active" type="button" data-mode="usd" aria-pressed="true">من الدولار</button>
         <button class="tab" type="button" data-mode="old" aria-pressed="false">من الليرة القديمة</button>
       </div>
-      <div id="rateSection">
+      <div id="rateSection" class="rate-field">
         <div class="field-top">
           <label for="rate">سعر صرف الدولار الواحد</label>
           <button type="button" id="rateUnit" class="unit-button" aria-label="تغيير وحدة سعر الصرف">بالليرة القديمة <span aria-hidden="true">⇄</span></button>
@@ -40,7 +40,7 @@
         </div>
         <div class="help" id="rateHelp">يُحفظ آخر سعر صرف أدخلته على هذا الجهاز.</div>
       </div>
-      <div>
+      <div class="amount-field">
         <label for="amount" id="amountLabel">المبلغ بالدولار</label>
         <div class="input-wrap">
           <input id="amount" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="0" dir="ltr">
@@ -64,31 +64,17 @@
         <div class="result-amount" dir="ltr"><span id="oldResult">—</span><span class="currency">ل.س</span></div>
       </div>
     </div>
-  </section>
-  <section id="keypadPanel" class="keypad-panel" aria-label="لوحة إدخال الأرقام" hidden>
-    <div class="keypad-head">
-      <h2 id="keypadTitle" tabindex="-1">أدخل المبلغ</h2>
-      <button type="button" class="key-done" id="keyDone">تم</button>
-    </div>
-    <div class="keypad-entry">
-      <div id="keypadValue" dir="ltr" aria-live="polite">0</div>
-      <span id="keypadUnit"></span>
-      <button type="button" id="keyClear" class="key-clear">مسح</button>
-    </div>
-    <div class="keypad-results" aria-live="polite" aria-atomic="true">
-      <div class="key-preview key-preview-new"><span>الليرة الجديدة</span><strong dir="ltr" id="keyNew">—</strong></div>
-      <div class="key-preview key-preview-old"><span>الليرة القديمة</span><strong dir="ltr" id="keyOld">—</strong></div>
-    </div>
+    <div id="keypadPanel" class="keypad-panel" aria-label="لوحة إدخال الأرقام" hidden>
     <div class="keypad-grid" dir="ltr" role="group" aria-label="الأرقام">
       <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
       <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
       <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
       <button type="button" data-key=".">.</button><button type="button" data-key="0">0</button><button type="button" data-key="back" aria-label="حذف آخر رقم">⌫</button>
     </div>
-    <p id="keypadError" class="error" role="status" hidden></p>
+    </div>
   </section>
   <footer><strong dir="ltr">Powered by Mudar Bajaa</strong></footer>
 </main>
-<script src="./app.js?v=5"></script>
+<script src="./app.js?v=6"></script>
 </body>
 </html>
